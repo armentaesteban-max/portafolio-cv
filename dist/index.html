@@ -45,6 +45,32 @@
     .project:nth-child(2){transition-delay:.06s}.project:nth-child(3){transition-delay:.12s}
     @media(prefers-reduced-motion:reduce){.hero>div,.hero-card{animation:none}.project,.project-media img,.project-kind,.button,.reveal-on-scroll{transition:none}.reveal-on-scroll{opacity:1;transform:none}}
   </style>
+  <style>
+    @keyframes orbit{to{transform:rotate(360deg)}}
+    @keyframes drift{to{transform:translateX(-50%)}}
+    @keyframes glow-pulse{50%{opacity:.55;transform:scale(1.12)}}
+    body{background:radial-gradient(ellipse at 12% 5%,rgba(47,115,88,.16),transparent 29%),radial-gradient(ellipse at 95% 32%,rgba(47,83,120,.12),transparent 27%),var(--bg)}
+    .hero{position:relative;isolation:isolate;overflow:hidden}
+    .hero:before{content:"";position:absolute;z-index:-1;right:4%;top:8%;width:clamp(230px,35vw,430px);aspect-ratio:1;border-radius:50%;background:conic-gradient(from 20deg,rgba(165,242,203,.25),rgba(104,179,224,.08),rgba(183,145,242,.18),rgba(165,242,203,.25));filter:blur(36px);opacity:.5;animation:orbit 34s linear infinite}
+    .hero-card{position:relative;isolation:isolate;overflow:hidden;border-color:rgba(165,242,203,.25);background:linear-gradient(145deg,rgba(28,51,43,.92),rgba(20,27,31,.96));box-shadow:0 24px 70px rgba(0,0,0,.25)}
+    .hero-card:after{content:"";position:absolute;z-index:-1;width:145px;height:145px;right:-38px;top:-48px;border:1px solid rgba(165,242,203,.36);border-radius:50%;box-shadow:0 0 0 16px rgba(165,242,203,.04),0 0 0 34px rgba(165,242,203,.025);animation:glow-pulse 5s ease-in-out infinite}
+    .hero-card>*{position:relative;z-index:1}.hero-card .spark{display:inline-block;animation:glow-pulse 3s ease-in-out infinite}
+    .tech-ticker{overflow:hidden;border-block:1px solid rgba(255,255,255,.09);background:linear-gradient(90deg,rgba(165,242,203,.06),rgba(255,255,255,.015),rgba(165,242,203,.06));padding:13px 0}
+    .ticker-track{display:flex;width:max-content;animation:drift 34s linear infinite}
+    .ticker-group{display:flex;align-items:center;gap:30px;padding-right:30px;white-space:nowrap;font:500 .75rem 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#c2d0ca}
+    .ticker-group span:before{content:"✳";color:var(--mint);margin-right:10px}
+    .project{--accent:var(--mint);background:radial-gradient(ellipse at 90% 0%,rgba(165,242,203,.08),transparent 42%),linear-gradient(155deg,#191f23,#15191d);border-color:#35413d}
+    .project:nth-child(2){--accent:#8bd5ee;background:radial-gradient(ellipse at 90% 0%,rgba(139,213,238,.09),transparent 42%),linear-gradient(155deg,#191f25,#15191d)}
+    .project:nth-child(3){--accent:#c3a4ff;background:radial-gradient(ellipse at 90% 0%,rgba(195,164,255,.1),transparent 42%),linear-gradient(155deg,#201d27,#15191d)}
+    .project:after{content:"";position:absolute;left:24px;right:24px;top:0;height:2px;background:linear-gradient(90deg,var(--accent),transparent);opacity:.9}
+    .project-index{color:var(--accent)}.project-kind{border-color:color-mix(in srgb,var(--accent) 38%,transparent);color:var(--accent)}
+    .project-media{border-color:color-mix(in srgb,var(--accent) 30%,var(--line));background:radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--accent) 12%,#11151a),#11151a 72%)}
+    .project:hover{border-color:var(--accent)}.project:hover .project-media{box-shadow:inset 0 0 28px color-mix(in srgb,var(--accent) 10%,transparent)}
+    .skill-group{transition:transform .22s ease,border-color .22s ease,background .22s ease}.skill-group:hover{transform:translateY(-3px);border-color:rgba(165,242,203,.42);background:#1b2523}
+    .skill-tags span{transition:color .18s ease,border-color .18s ease,background .18s ease}.skill-tags span:hover{color:#102018;border-color:var(--mint);background:var(--mint)}
+    .contact{background:radial-gradient(ellipse at 82% 50%,rgba(255,255,255,.22),transparent 38%),linear-gradient(115deg,#9be8c0,#b6f4d2 48%,#93dfd1);position:relative;overflow:hidden}
+    @media(prefers-reduced-motion:reduce){.hero:before,.hero-card:after,.hero-card .spark,.ticker-track{animation:none}.ticker-track{width:auto}.skill-group,.skill-tags span{transition:none}}
+  </style>
 </head>
 <body>
   <div class="wrap">
@@ -62,6 +88,12 @@
         </div>
         <aside class="hero-card" aria-label="Resumen profesional"><span class="mono">Áreas de trabajo</span><div><span class="spark" aria-hidden="true">✳</span><strong>Desarrollo de aplicaciones<br>e integración de sistemas</strong></div><span class="mono">Startup propia · SafeCode Studio</span></aside>
       </section>
+      <div class="tech-ticker" aria-label="Tecnologías y áreas de trabajo">
+        <div class="ticker-track" aria-hidden="true">
+          <div class="ticker-group"><span>React</span><span>JavaScript</span><span>Node.js</span><span>APIs REST</span><span>Android Studio</span><span>Redes</span></div>
+          <div class="ticker-group"><span>React</span><span>JavaScript</span><span>Node.js</span><span>APIs REST</span><span>Android Studio</span><span>Redes</span></div>
+        </div>
+      </div>
       <section id="proyectos">
         <div class="section-head"><div><div class="eyebrow">Trabajo seleccionado</div><h2>Proyectos</h2></div><p>Una selección de proyectos propios y propuestas desarrolladas en el área de tecnología.</p></div>
         <div class="projects">
