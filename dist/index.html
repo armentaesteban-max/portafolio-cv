@@ -8,146 +8,784 @@
   <title>José Esteban Ramírez Armenta | Portafolio digital</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
   <style>
     :root{color-scheme:dark;--bg:#101317;--panel:#171c21;--line:#303840;--text:#f1f4f2;--muted:#a9b3b4;--mint:#a5f2cb;--max:1120px}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.65 Manrope,system-ui,sans-serif}a{color:inherit}a:focus-visible{outline:2px solid var(--mint);outline-offset:4px}.wrap{width:min(calc(100% - 48px),var(--max));margin-inline:auto}.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.09)}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-size:.86rem;font-weight:700;letter-spacing:.02em}.brand-mark{width:32px;height:32px;border-radius:9px;background:var(--mint);color:#102018;display:grid;place-items:center;font-size:.78rem;font-weight:800}.nav{display:flex;gap:27px}.nav a{text-decoration:none;color:var(--muted);font-size:.88rem}.nav a:hover{color:var(--text)}
-    .hero{padding:90px 0 94px;display:grid;grid-template-columns:1.35fr .65fr;gap:48px;align-items:end}.eyebrow,.mono{font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.12em;font-size:.74rem;color:var(--mint)}h1{font-size:clamp(2.8rem,7.4vw,6rem);line-height:.99;letter-spacing:-.075em;margin:20px 0 24px;font-weight:600;max-width:800px}.hero-copy{max-width:650px;color:var(--muted);font-size:1.08rem}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.button{display:inline-flex;align-items:center;justify-content:center;padding:12px 17px;border-radius:7px;text-decoration:none;font-size:.9rem;font-weight:700;transition:transform .18s,background .18s}.button:hover{transform:translateY(-2px)}.button-primary{background:var(--mint);color:#102018}.button-secondary{border:1px solid var(--line);color:var(--text)}.hero-card{padding:24px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,#1b2525,#15191e);min-height:210px;display:flex;flex-direction:column;justify-content:space-between}.hero-card .mono{color:#83918f}.hero-card strong{display:block;font-size:1.12rem;font-weight:600;letter-spacing:-.03em}.hero-card .spark{font-size:2rem;color:var(--mint)}.hero-stat{display:flex;align-items:baseline;gap:10px}.hero-stat b{font-size:2.5rem;line-height:1;color:var(--mint);letter-spacing:-.07em}
-    section{padding:75px 0;border-top:1px solid rgba(255,255,255,.09)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:34px}.section-head h2{font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.06em;line-height:1.1;margin:9px 0 0}.section-head p{margin:0;max-width:420px;color:var(--muted);font-size:.95rem}.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.project{position:relative;padding:24px;border:1px solid var(--line);border-radius:11px;background:var(--panel);overflow:hidden;transition:border-color .2s,transform .2s}.project:hover{border-color:#66756d;transform:translateY(-2px)}.project:before{content:'';position:absolute;width:175px;height:175px;border:1px solid rgba(165,242,203,.15);border-radius:50%;right:-78px;top:-85px;box-shadow:0 0 0 20px rgba(165,242,203,.025),0 0 0 42px rgba(165,242,203,.02);pointer-events:none}.project-top{display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative}.project-index{font: .72rem 'DM Mono',monospace;color:#83918f}.project-kind{font: .68rem 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#b6d5c4;border:1px solid #39483f;border-radius:99px;padding:5px 8px}.project h3{font-size:1.8rem;letter-spacing:-.06em;margin:29px 0 5px}.project .subtitle{color:var(--mint);font-size:.88rem;margin:0 0 14px;font-weight:600}.project p{color:var(--muted);font-size:.91rem;margin:0 0 14px;position:relative}.project h4{font:500 .7rem 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#85958c;margin:18px 0 7px}.project ul{color:var(--muted);padding-left:19px;margin:0 0 16px;font-size:.88rem}.project li{padding:2px 0}.project-link{display:inline-block;margin-top:5px;text-decoration:none;color:var(--mint);font-size:.88rem;font-weight:700}.project-link:hover{text-decoration:underline;text-underline-offset:4px}.project-wide{grid-column:1/-1}.project-wide .details-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 30px}.project-wide .details-grid>div{min-width:0}
+
+    /* ── HERO ── */
+    .hero{padding:90px 0 94px;display:grid;grid-template-columns:1.35fr .65fr;gap:48px;align-items:start}
+    .eyebrow,.mono{font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.12em;font-size:.74rem;color:var(--mint)}
+    h1{font-size:clamp(2.8rem,7.4vw,6rem);line-height:.99;letter-spacing:-.075em;margin:20px 0 24px;font-weight:600;max-width:800px}
+    .hero-copy{max-width:650px;color:var(--muted);font-size:1.08rem}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+    .button{display:inline-flex;align-items:center;justify-content:center;padding:12px 17px;border-radius:7px;text-decoration:none;font-size:.9rem;font-weight:700;transition:transform .18s,background .18s}.button:hover{transform:translateY(-2px)}
+    .button-primary{background:var(--mint);color:#102018}
+    .button-secondary{border:1px solid var(--line);color:var(--text)}
+
+    /* ── HERO TITLE ANIMATION ── */
+    .hero-title-wrap{font-size:clamp(2.6rem,5.6vw,4.8rem);line-height:1.02;letter-spacing:-.045em;margin:20px 0 28px;font-weight:800;max-width:700px}
+    .hero-title-line{overflow:hidden;display:block}
+    .hero-title-inner{display:block;animation:title-reveal .9s cubic-bezier(.16,1,.3,1) both}
+    .hero-title-line:nth-child(1) .hero-title-inner{animation-delay:.08s}
+    .hero-title-line:nth-child(2) .hero-title-inner{animation-delay:.22s}
+    .hero-title-line:nth-child(3) .hero-title-inner{animation-delay:.36s}
+    .hero-title-line:nth-child(4) .hero-title-inner{animation-delay:.50s}
+    @keyframes title-reveal{from{transform:translateY(110%)}to{transform:translateY(0)}}
+    /* nombre en serif italic con color acento */
+    .hero-name-em{
+      font-family:'Playfair Display',Georgia,serif;
+      font-style:italic;font-weight:400;
+      color:var(--mint);
+      letter-spacing:-.02em;
+    }
+
+    /* ── PROFILE CARD ── */
+    .hero-visual{display:flex;flex-direction:column;gap:0}
+    .profile-card{
+      position:relative;
+      border-radius:18px;
+      overflow:hidden;
+      border:1px solid rgba(165,242,203,.2);
+      background:var(--panel);
+      transition:border-color .35s,transform .3s;
+    }
+    .profile-card:hover{border-color:rgba(165,242,203,.52);transform:translateY(-4px)}
+    .profile-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--mint);opacity:.9;z-index:2}
+    .profile-photo-area{width:100%;aspect-ratio:3/4;overflow:hidden;background:#0e1419;position:relative}
+    .profile-photo-area img{width:100%;height:100%;object-fit:cover;object-position:center 15%;display:block;transition:transform .45s ease}
+    .profile-card:hover .profile-photo-area img{transform:scale(1.04)}
+    .profile-availability{
+      position:absolute;bottom:12px;right:12px;
+      background:rgba(8,13,18,.88);
+      border:1px solid rgba(165,242,203,.32);
+      color:var(--mint);font:.68rem/1 Manrope,sans-serif;font-weight:700;
+      padding:5px 11px;border-radius:99px;
+      display:flex;align-items:center;gap:5px;
+      letter-spacing:.05em;text-transform:uppercase
+    }
+    .avail-dot{width:6px;height:6px;border-radius:50%;background:var(--mint);flex-shrink:0;animation:dot-blink 2s ease-in-out infinite}
+    @keyframes dot-blink{0%,100%{opacity:1}50%{opacity:.25}}
+    .profile-card-info{padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--panel)}
+    .profile-card-name{font-size:.9rem;font-weight:700;letter-spacing:-.025em;color:var(--text)}
+    .profile-card-role{font-size:.73rem;color:var(--muted);margin-top:2px}
+    .safecode-logo{width:34px;height:34px;border-radius:8px;object-fit:contain;flex-shrink:0}
+
+    /* ── SECCIONES ── */
+    section{padding:75px 0;border-top:1px solid rgba(255,255,255,.09)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:34px}.section-head h2{font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.06em;line-height:1.1;margin:9px 0 0}.section-head p{margin:0;max-width:420px;color:var(--muted);font-size:.95rem}
+
+    /* ── PROYECTOS ── */
+    .projects{display:flex;flex-direction:column;gap:14px;counter-reset:proj}
+    .project{
+      counter-increment:proj;
+      position:relative;
+      display:flex;flex-direction:row;
+      border:1px solid var(--line);border-radius:16px;
+      background:var(--panel);overflow:hidden;
+      transition:border-color .3s,transform .3s,box-shadow .3s;
+      min-height:180px;
+    }
+    .project::before{
+      content:counter(proj,decimal-leading-zero);
+      position:absolute;top:16px;right:18px;z-index:1;
+      font:700 .58rem/1 'DM Mono',monospace;letter-spacing:.12em;
+      color:rgba(165,242,203,.2);pointer-events:none;
+    }
+    .project::after{
+      content:'';position:absolute;top:0;left:20%;right:20%;height:2px;
+      background:linear-gradient(90deg,transparent,var(--mint),transparent);
+      opacity:0;transition:opacity .32s,left .32s,right .32s;pointer-events:none;
+    }
+    .project:hover{
+      border-color:rgba(165,242,203,.34);transform:translateY(-3px);
+      box-shadow:0 16px 44px rgba(0,0,0,.28),0 0 0 1px rgba(165,242,203,.06);
+    }
+    .project:hover::after{opacity:1;left:0;right:0}
+
+    /* Columna izquierda: imagen */
+    .project-gallery{
+      width:220px;flex-shrink:0;margin:0;
+      border-right:1px solid var(--line);background:#0d1217;
+      display:flex;flex-direction:column;align-self:stretch;
+    }
+    .project-gallery .gallery-stage{flex:1;padding:0;position:relative}
+    .project-gallery .gallery-card-b1,.project-gallery .gallery-card-b2{display:none}
+    .project-gallery .gallery-stack{
+      position:absolute;inset:0;width:100%;height:100%;
+      min-height:160px;perspective:1000px;
+    }
+    .project-gallery .gallery-dots{padding:6px;margin:0}
+
+    /* Columna derecha: info */
+    .project-body{flex:1;padding:22px 24px;display:flex;flex-direction:column;min-width:0}
+    .project-top{display:flex;align-items:center;gap:10px;margin-bottom:0}
+    .project-kind{
+      font:.62rem 'DM Mono',monospace;letter-spacing:.09em;text-transform:uppercase;
+      color:var(--mint);background:rgba(165,242,203,.08);
+      border:1px solid rgba(165,242,203,.2);border-radius:99px;padding:4px 10px;
+    }
+    .project h3{font-size:1.5rem;letter-spacing:-.05em;margin:10px 0 4px;line-height:1.15}
+    .project .subtitle{color:var(--mint);font-size:.83rem;margin:0 0 10px;font-weight:600}
+    .project p{color:var(--muted);font-size:.88rem;margin:0;line-height:1.65;flex:1}
+    .project-link{
+      display:inline-flex;align-items:center;gap:5px;margin-top:14px;
+      text-decoration:none;color:var(--mint);font-size:.84rem;font-weight:700;
+      width:fit-content;padding:6px 0;border-bottom:1px solid rgba(165,242,203,.28);
+      transition:border-color .2s,gap .2s;
+    }
+    .project-link:hover{border-color:var(--mint);gap:9px}
+    .project-media{display:none}
+
+    /* ── TECH TAGS (tira animada por proyecto) ── */
+    .project-tech{
+      overflow:hidden;margin-top:14px;flex-shrink:0;
+      -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+      mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+    }
+    .project-tech-track{
+      display:flex;gap:7px;width:max-content;
+      animation:tech-drift 22s linear infinite;
+    }
+    .project:hover .project-tech-track{animation-play-state:paused}
+    .project-tech-track span{
+      font:.6rem 'DM Mono',monospace;letter-spacing:.07em;text-transform:uppercase;
+      color:rgba(165,242,203,.55);background:rgba(165,242,203,.06);
+      border:1px solid rgba(165,242,203,.16);border-radius:4px;padding:3px 9px;white-space:nowrap;
+    }
+    @keyframes tech-drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+    /* Glow en el panel de imagen al hover */
+    .project-gallery{position:relative}
+    .project-gallery::after{
+      content:'';position:absolute;inset:0;z-index:2;pointer-events:none;
+      background:radial-gradient(ellipse at center,rgba(165,242,203,.09) 0%,transparent 68%);
+      opacity:0;transition:opacity .4s;
+    }
+    .project:hover .project-gallery::after{opacity:1}
+
+    /* ── PROJECT GALLERY (flip stack) ── */
+    .project-gallery{margin:0 0 20px}
+    .gallery-stage{position:relative;padding-right:12px;padding-bottom:12px}
+    .gallery-card-b1,.gallery-card-b2{
+      position:absolute;border-radius:9px;
+      border:1px solid var(--line);background:var(--panel);pointer-events:none
+    }
+    .gallery-card-b1{top:7px;right:-5px;bottom:-5px;left:7px;opacity:.5}
+    .gallery-card-b2{top:13px;right:-10px;bottom:-10px;left:13px;opacity:.25}
+    .gallery-stack{
+      position:relative;z-index:1;
+      width:100%;height:155px;
+      perspective:1000px
+    }
+    .gallery-frame{
+      position:absolute;inset:0;
+      border:1px solid var(--line);border-radius:9px;
+      background:#11151a;overflow:hidden;
+      display:flex;align-items:center;justify-content:center;
+      backface-visibility:hidden;
+      opacity:0;pointer-events:none;
+      transform:rotateY(-22deg) scale(.95);
+      transition:transform .65s cubic-bezier(.16,1,.3,1),opacity .45s ease
+    }
+    .gallery-frame.is-active{
+      opacity:1;pointer-events:auto;
+      transform:rotateY(0deg) scale(1)
+    }
+    .gallery-frame.is-exiting{
+      opacity:0;pointer-events:none;
+      transform:rotateY(22deg) scale(.95);
+      transition:transform .38s cubic-bezier(.55,0,.45,1),opacity .26s ease
+    }
+    .gallery-frame img{
+      width:100%;height:100%;object-fit:contain;padding:10px;display:block;
+      transition:transform .4s ease
+    }
+    .gallery-stack.is-flippable{cursor:pointer}
+    .gallery-stack.is-flippable:hover .gallery-frame.is-active img{transform:scale(1.045)}
+    .gallery-hint{
+      position:absolute;top:8px;right:8px;z-index:2;
+      font:.6rem/1 Manrope,sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+      color:var(--mint);background:rgba(8,13,18,.9);
+      border:1px solid rgba(165,242,203,.24);border-radius:99px;
+      padding:4px 9px;opacity:0;transition:opacity .2s;pointer-events:none
+    }
+    .gallery-stack.is-flippable:hover .gallery-hint{opacity:1}
+    .gallery-dots{display:flex;justify-content:center;gap:5px;margin-top:9px;min-height:14px}
+    .gallery-dot{
+      height:5px;border-radius:3px;border:none;cursor:pointer;padding:0;
+      background:var(--line);
+      transition:background .22s,width .28s cubic-bezier(.16,1,.3,1)
+    }
+    .gallery-dot:not(.is-active){width:5px}
+    .gallery-dot.is-active{background:var(--mint);width:16px}
+
+    /* ── PERFIL ── */
     .about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:start}.about-grid h2{font-size:clamp(2rem,4vw,3.3rem);letter-spacing:-.065em;line-height:1.1;margin:10px 0}.about-copy{color:var(--muted);max-width:650px}.about-copy p{margin:0 0 16px}.skill-groups{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}.skill-group{padding:16px;border:1px solid var(--line);border-radius:9px;background:var(--panel)}.skill-group h3{color:var(--text);font-size:.9rem;margin:0 0 10px}.skill-tags{display:flex;flex-wrap:wrap;gap:7px}.skill-tags span{border:1px solid #38423f;background:#1b2422;color:#cee4d8;padding:4px 9px;border-radius:99px;font-size:.78rem}.info-list{border-top:1px solid var(--line);margin-top:24px}.info-item{display:flex;justify-content:space-between;gap:24px;padding:15px 0;border-bottom:1px solid var(--line)}.info-item strong{font-weight:600;color:var(--text)}.info-item span{color:var(--muted);text-align:right;font-size:.9rem}
-    .contact{padding:62px 0 70px;background:var(--mint);color:#14231b}.contact-inner{display:flex;justify-content:space-between;gap:40px;align-items:end}.contact .eyebrow{color:#355a46}.contact h2{font-size:clamp(2.2rem,5vw,4rem);letter-spacing:-.07em;line-height:1.05;margin:12px 0}.contact p{max-width:520px;color:#355a46;margin:0}.contact .button{background:#14231b;color:var(--mint);white-space:nowrap}.footer{padding:22px 0;color:var(--muted);font-size:.8rem;display:flex;justify-content:space-between;gap:20px}.footer a{color:var(--muted);text-decoration:none}.footer a:hover{color:var(--text)}
-    @media(max-width:760px){.wrap{width:min(calc(100% - 36px),var(--max))}.nav{gap:15px}.nav a{font-size:.8rem}.hero{padding:65px 0;grid-template-columns:1fr;gap:26px}.hero-card{min-height:165px}.projects{grid-template-columns:1fr}.project-wide{grid-column:auto}.project-wide .details-grid{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:14px}.about-grid{grid-template-columns:1fr;gap:24px}.contact-inner{display:block}.contact .button{margin-top:24px}.footer{flex-direction:column;gap:8px}}
-    @media(max-width:450px){.brand{font-size:.72rem}.nav{gap:10px}.nav a{font-size:.72rem}.hero{padding-top:52px}.skill-groups{grid-template-columns:1fr}.info-item{display:block}.info-item span{display:block;text-align:left;margin-top:3px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
-  </style>
-  <style>
-    .projects{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .project-wide{grid-column:auto}
-    .project-media{width:100%;height:150px;margin:0 0 20px;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#11151a;display:flex;align-items:center;justify-content:center}
-    .project-media img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;padding:12px}
-    .project-visit{margin-top:8px}
-    @media(max-width:900px){.projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:600px){.projects{grid-template-columns:1fr}.project-media{height:140px}}
-  </style>
-  <style>
-    @keyframes soft-enter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-    .hero>div{animation:soft-enter .65s ease both}
-    .hero-card{animation:soft-enter .75s .12s ease both}
-    .project{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
-    .project:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,0,0,.2)}
-    .project-media img{transition:transform .35s ease,filter .35s ease}
-    .project-media:hover img{transform:scale(1.045);filter:brightness(1.08)}
-    .project-kind{transition:background .2s ease,color .2s ease}
-    .project:hover .project-kind{background:rgba(165,242,203,.1);color:var(--mint)}
-    .button{transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
-    .button:hover{box-shadow:0 7px 20px rgba(0,0,0,.18)}
-    .reveal-on-scroll{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
-    .reveal-on-scroll.is-visible{opacity:1;transform:translateY(0)}
-    .project:nth-child(2){transition-delay:.06s}.project:nth-child(3){transition-delay:.12s}
-    @media(prefers-reduced-motion:reduce){.hero>div,.hero-card{animation:none}.project,.project-media img,.project-kind,.button,.reveal-on-scroll{transition:none}.reveal-on-scroll{opacity:1;transform:none}}
-  </style>
-  <style>
-    @keyframes orbit{to{transform:rotate(360deg)}}
+
+    /* ── CONTACTO ── */
+    .contact{padding:62px 0 70px;background:var(--mint);color:#14231b}.contact-inner{display:flex;justify-content:space-between;gap:40px;align-items:end}.contact .eyebrow{color:#355a46}.contact h2{font-size:clamp(2.2rem,5vw,4rem);letter-spacing:-.07em;line-height:1.05;margin:12px 0}.contact p{max-width:520px;color:#355a46;margin:0}.contact .button{background:#14231b;color:var(--mint);white-space:nowrap}
+
+    /* ── FOOTER ── */
+    .footer{padding:22px 0;color:var(--muted);font-size:.8rem;display:flex;justify-content:space-between;gap:20px}.footer a{color:var(--muted);text-decoration:none}.footer a:hover{color:var(--text)}
+
+    /* ── TICKER ── */
+    .tech-ticker{overflow:hidden;border-block:1px solid rgba(255,255,255,.09);padding:13px 0}
     @keyframes drift{to{transform:translateX(-50%)}}
-    @keyframes glow-pulse{50%{opacity:.55;transform:scale(1.12)}}
-    body{background:radial-gradient(ellipse at 12% 5%,rgba(47,115,88,.16),transparent 29%),radial-gradient(ellipse at 95% 32%,rgba(47,83,120,.12),transparent 27%),var(--bg)}
-    .hero{position:relative;isolation:isolate;overflow:hidden}
-    .hero:before{content:"";position:absolute;z-index:-1;right:4%;top:8%;width:clamp(230px,35vw,430px);aspect-ratio:1;border-radius:50%;background:conic-gradient(from 20deg,rgba(165,242,203,.25),rgba(104,179,224,.08),rgba(183,145,242,.18),rgba(165,242,203,.25));filter:blur(36px);opacity:.5;animation:orbit 34s linear infinite}
-    .hero-card{position:relative;isolation:isolate;overflow:hidden;border-color:rgba(165,242,203,.25);background:linear-gradient(145deg,rgba(28,51,43,.92),rgba(20,27,31,.96));box-shadow:0 24px 70px rgba(0,0,0,.25)}
-    .hero-card:after{content:"";position:absolute;z-index:-1;width:145px;height:145px;right:-38px;top:-48px;border:1px solid rgba(165,242,203,.36);border-radius:50%;box-shadow:0 0 0 16px rgba(165,242,203,.04),0 0 0 34px rgba(165,242,203,.025);animation:glow-pulse 5s ease-in-out infinite}
-    .hero-card>*{position:relative;z-index:1}.hero-card .spark{display:inline-block;animation:glow-pulse 3s ease-in-out infinite}
-    .tech-ticker{overflow:hidden;border-block:1px solid rgba(255,255,255,.09);background:linear-gradient(90deg,rgba(165,242,203,.06),rgba(255,255,255,.015),rgba(165,242,203,.06));padding:13px 0}
     .ticker-track{display:flex;width:max-content;animation:drift 34s linear infinite}
     .ticker-group{display:flex;align-items:center;gap:30px;padding-right:30px;white-space:nowrap;font:500 .75rem 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#c2d0ca}
     .ticker-group span:before{content:"✳";color:var(--mint);margin-right:10px}
-    .project{--accent:var(--mint);background:radial-gradient(ellipse at 90% 0%,rgba(165,242,203,.08),transparent 42%),linear-gradient(155deg,#191f23,#15191d);border-color:#35413d}
-    .project:nth-child(2){--accent:#8bd5ee;background:radial-gradient(ellipse at 90% 0%,rgba(139,213,238,.09),transparent 42%),linear-gradient(155deg,#191f25,#15191d)}
-    .project:nth-child(3){--accent:#c3a4ff;background:radial-gradient(ellipse at 90% 0%,rgba(195,164,255,.1),transparent 42%),linear-gradient(155deg,#201d27,#15191d)}
-    .project:after{content:"";position:absolute;left:24px;right:24px;top:0;height:2px;background:linear-gradient(90deg,var(--accent),transparent);opacity:.9}
-    .project-index{color:var(--accent)}.project-kind{border-color:color-mix(in srgb,var(--accent) 38%,transparent);color:var(--accent)}
-    .project-media{border-color:color-mix(in srgb,var(--accent) 30%,var(--line));background:radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--accent) 12%,#11151a),#11151a 72%)}
-    .project:hover{border-color:var(--accent)}.project:hover .project-media{box-shadow:inset 0 0 28px color-mix(in srgb,var(--accent) 10%,transparent)}
-    .skill-group{transition:transform .22s ease,border-color .22s ease,background .22s ease}.skill-group:hover{transform:translateY(-3px);border-color:rgba(165,242,203,.42);background:#1b2523}
-    .skill-tags span{transition:color .18s ease,border-color .18s ease,background .18s ease}.skill-tags span:hover{color:#102018;border-color:var(--mint);background:var(--mint)}
-    .contact{background:radial-gradient(ellipse at 82% 50%,rgba(255,255,255,.22),transparent 38%),linear-gradient(115deg,#9be8c0,#b6f4d2 48%,#93dfd1);position:relative;overflow:hidden}
-    @media(prefers-reduced-motion:reduce){.hero:before,.hero-card:after,.hero-card .spark,.ticker-track{animation:none}.ticker-track{width:auto}.skill-group,.skill-tags span{transition:none}}
+
+    /* ── ANIMACIONES DE ENTRADA ── */
+    @keyframes soft-enter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+    .hero>div{animation:soft-enter .65s ease both}
+    .hero-visual{animation:soft-enter .75s .12s ease both}
+    .project{transition:transform .22s ease,border-color .22s ease}
+    .skill-group{transition:transform .22s,border-color .22s}
+    .skill-group:hover{transform:translateY(-3px);border-color:rgba(165,242,203,.42);background:#1b2523}
+    .skill-tags span:hover{color:#102018;border-color:var(--mint);background:var(--mint);transition:all .18s}
+    .reveal-on-scroll{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+    .reveal-on-scroll.is-visible{opacity:1;transform:translateY(0)}
+    .project:nth-child(2){transition-delay:.06s}.project:nth-child(3){transition-delay:.12s}.project:nth-child(4){transition-delay:.18s}
+
+    @media(max-width:640px){
+      .project{flex-direction:column;min-height:auto}
+      .project-gallery{width:100%;height:160px;border-right:none;border-bottom:1px solid var(--line)}
+      .project-gallery .gallery-stack{position:relative;inset:auto;height:100%}
+    }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:760px){
+      .wrap{width:min(calc(100% - 36px),var(--max))}
+      .nav{gap:15px}.nav a{font-size:.8rem}
+      .hero{padding:65px 0;grid-template-columns:1fr;gap:26px}
+      .profile-card{display:grid;grid-template-columns:140px 1fr;border-radius:14px}
+      .profile-card::before{width:3px;height:auto;top:0;bottom:0;right:auto;left:0}
+      .profile-photo-area{aspect-ratio:3/4;border-radius:0}
+      .profile-card-info{padding:16px 14px}
+      .safecode-logo{width:28px;height:28px}
+      .section-head{display:block}.section-head p{margin-top:14px}
+      .about-grid{grid-template-columns:1fr;gap:24px}
+      .contact-inner{display:block}.contact .button{margin-top:24px}
+      .footer{flex-direction:column;gap:8px}
+    }
+    @media(max-width:450px){
+      .brand{font-size:.72rem}.nav{gap:10px}.nav a{font-size:.72rem}
+      .hero{padding-top:52px}
+      .hero-visual{flex-direction:column}
+      .profile-photo-wrap{width:100%}
+      .profile-photo{max-height:200px}
+      .skill-groups{grid-template-columns:1fr}
+      .info-item{display:block}.info-item span{display:block;text-align:left;margin-top:3px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}.hero>div,.hero-visual,.ticker-track,.hero-title-inner,.avail-dot{animation:none}.hero-title-inner{transform:translateY(0)}.reveal-on-scroll{opacity:1;transform:none}}
+
+    /* ── INTRO SCREEN — terminal → nombre ── */
+    #intro{
+      position:fixed;inset:0;z-index:10000;
+      background:#0c1014;
+      display:flex;align-items:center;justify-content:center;
+      overflow:hidden;
+    }
+    #intro.intro-exit{animation:intro-curtain .82s cubic-bezier(.76,0,.24,1) .04s forwards}
+    @keyframes intro-curtain{to{transform:translateY(-100%)}}
+
+    /* ── Terminal: se centra y luego sube a desaparecer ── */
+    .intro-terminal{
+      position:absolute;
+      z-index:2;
+      display:flex;flex-direction:column;gap:9px;
+      font-family:'DM Mono',monospace;font-size:.82rem;letter-spacing:.04em;
+      width:min(380px,88vw);
+      /* sale hacia arriba después de que llena la barra */
+      animation:it-exit .42s cubic-bezier(.55,0,.45,1) 1.5s forwards;
+    }
+    @keyframes it-exit{to{opacity:0;transform:translateY(-18px)}}
+
+    .it-line{
+      display:flex;align-items:center;gap:9px;
+      color:#d4e8dc;
+      font-size:.82rem;
+      opacity:0;
+      animation:it-in .22s ease calc(var(--l,0) * .17s + .06s) both;
+    }
+    @keyframes it-in{from{opacity:0;transform:translateX(-5px)}to{opacity:1;transform:none}}
+    .it-prompt{color:var(--mint);font-size:.88rem;line-height:1;font-weight:700}
+    .it-cmd{color:#fff;font-weight:600;letter-spacing:.04em}
+    .it-cursor{
+      display:inline-block;width:7px;height:.85em;background:var(--mint);
+      margin-left:2px;vertical-align:middle;
+      animation:it-blink .55s step-end infinite;
+    }
+    @keyframes it-blink{0%,100%{opacity:1}50%{opacity:0}}
+    .it-ok .it-s{color:var(--mint);font-weight:700}
+    .it-bar-row{
+      display:flex;align-items:center;gap:10px;
+      opacity:0;
+      animation:it-in .22s ease calc(4 * .17s + .06s) both;
+    }
+    .it-bar{flex:1;height:4px;border-radius:2px;background:rgba(165,242,203,.2);overflow:hidden}
+    .it-bar-fill{
+      height:100%;border-radius:2px;background:var(--mint);width:0%;
+      animation:it-fill .55s cubic-bezier(.4,0,.2,1) calc(4 * .17s + .18s) forwards;
+    }
+    @keyframes it-fill{to{width:100%}}
+    .it-pct{
+      font-size:.65rem;color:var(--mint);white-space:nowrap;
+      opacity:0;animation:it-in .2s ease calc(4 * .17s + .76s) both;
+    }
+
+    /* ── Streams hacker detrás del nombre ── */
+    .intro-streams{
+      position:absolute;inset:0;
+      display:flex;flex-direction:column;
+      overflow:hidden;pointer-events:none;
+      opacity:0;
+      animation:istr-in .38s ease 1.86s forwards, istr-out .5s ease 3.25s forwards;
+    }
+    @keyframes istr-in{to{opacity:1}}
+    @keyframes istr-out{to{opacity:0}}
+    .intro-stream{
+      font:500 .8rem/1.82 'DM Mono',monospace;
+      color:var(--mint);white-space:nowrap;letter-spacing:.04em;
+      flex-shrink:0;
+    }
+    .intro-stream[data-d="ltr"]{animation:istr-ltr var(--spd,2s) linear infinite}
+    .intro-stream[data-d="rtl"]{animation:istr-rtl var(--spd,2s) linear infinite}
+    @keyframes istr-ltr{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    @keyframes istr-rtl{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+
+    /* ── Nombre: encima de los streams con vignette oscuro ── */
+    .intro-name{position:absolute;text-align:center;z-index:1}
+    .intro-name::before{
+      content:'';position:absolute;
+      inset:-40px -80px;
+      background:radial-gradient(ellipse at center, rgba(12,16,20,.92) 30%, transparent 72%);
+      z-index:-1;pointer-events:none;
+    }
+    .intro-name-line{display:flex;justify-content:center;gap:.18em;overflow:hidden}
+    .intro-name-line+.intro-name-line{margin-top:.04em}
+    .intro-word{
+      display:inline-block;
+      font:800 clamp(2.8rem,8vw,6.8rem)/1 Manrope,system-ui,sans-serif;
+      letter-spacing:-.07em;color:var(--text);
+      animation:word-rise .88s cubic-bezier(.16,1,.3,1) var(--d,0s) both
+    }
+    .intro-word-mint{color:var(--mint)}
+    @keyframes word-rise{from{transform:translateY(115%)}to{transform:translateY(0)}}
+
+    @media(max-width:500px){
+      .intro-word{font-size:clamp(2.2rem,11vw,3.6rem);letter-spacing:-.06em}
+      .intro-name-line{gap:.1em}
+    }
+    @media(prefers-reduced-motion:reduce){#intro{display:none!important}}
   </style>
 </head>
 <body>
+
+  <!-- ════ INTRO SCREEN — build terminal ════ -->
+  <div id="intro" role="presentation" aria-hidden="true">
+
+    <!-- Terminal build output -->
+    <div class="intro-terminal" aria-hidden="true">
+      <div class="it-line" style="--l:0">
+        <span class="it-prompt">›</span>
+        <span class="it-cmd">portfolio.build</span>
+        <span class="it-cursor"></span>
+      </div>
+      <div class="it-line it-ok" style="--l:1">
+        <span class="it-s">✓</span><span>cargando experiencia</span>
+      </div>
+      <div class="it-line it-ok" style="--l:2">
+        <span class="it-s">✓</span><span>compilando proyectos</span>
+      </div>
+      <div class="it-line it-ok" style="--l:3">
+        <span class="it-s">✓</span><span>ready to deploy</span>
+      </div>
+      <div class="it-bar-row">
+        <div class="it-bar"><div class="it-bar-fill"></div></div>
+        <span class="it-pct">100%</span>
+      </div>
+    </div>
+
+    <!-- Nombre: empieza después de que termina el terminal (~1.5s) -->
+    <div class="intro-name">
+      <div class="intro-name-line">
+        <span class="intro-word" style="--d:1.95s">José</span>
+        <span class="intro-word" style="--d:2.07s">Esteban</span>
+      </div>
+      <div class="intro-name-line">
+        <span class="intro-word" style="--d:2.19s">Ramírez</span>
+        <span class="intro-word intro-word-mint" style="--d:2.31s">Armenta</span>
+      </div>
+    </div>
+
+  </div>
+
   <div class="wrap">
     <header class="topbar">
       <a class="brand" href="#inicio" aria-label="Ir al inicio"><span class="brand-mark">JE</span><span>JOSÉ ESTEBAN RAMÍREZ ARMENTA</span></a>
-      <nav class="nav" aria-label="Navegación principal"><a href="#proyectos">Proyectos</a><a href="#perfil">Perfil</a><a href="#contacto">Contacto</a></nav>
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="#proyectos">Proyectos</a>
+        <a href="#perfil">Perfil</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
     </header>
+
     <main>
+
+      <!-- ── HERO ── -->
       <section class="hero" id="inicio" style="border:0">
         <div>
           <div class="eyebrow">Portafolio digital · Desarrollo de sistemas</div>
-          <h1>Creo aplicaciones web y móviles para resolver problemas reales.</h1>
-          <p class="hero-copy">Soy José Esteban Ramírez Armenta. Desarrollo aplicaciones e integro interfaces, servicios y autenticación. Mi experiencia técnica incluye desarrollo, APIs, redes y soporte.</p>
-          <div class="actions"><a class="button button-primary" href="https://canva.link/d6ydyawt7edxqzt" target="_blank" rel="noopener noreferrer">Ver CV completo</a><a class="button button-secondary" href="#proyectos">Explorar proyectos</a></div>
+          <div class="hero-title-wrap" role="heading" aria-level="1" aria-label="Hola, soy Esteban. Creo aplicaciones web para resolver problemas reales.">
+            <span class="hero-title-line"><span class="hero-title-inner">Hola, soy <em class="hero-name-em">Esteban.</em></span></span>
+            <span class="hero-title-line"><span class="hero-title-inner">Creo aplicaciones</span></span>
+            <span class="hero-title-line"><span class="hero-title-inner">web para resolver</span></span>
+            <span class="hero-title-line"><span class="hero-title-inner">problemas reales.</span></span>
+          </div>
+          <p class="hero-copy">Desarrollo aplicaciones web que incorporan inteligencia artificial para simplificar tareas y automatizar procesos. Integro interfaces, APIs y servicios para convertir ideas en productos funcionales.</p>
+          <div class="actions">
+            <a class="button button-secondary" href="#proyectos">Explorar proyectos</a>
+          </div>
         </div>
-        <aside class="hero-card" aria-label="Resumen profesional"><span class="mono">Áreas de trabajo</span><div><span class="spark" aria-hidden="true">✳</span><strong>Desarrollo de aplicaciones<br>e integración de sistemas</strong></div><span class="mono">Startup propia · SafeCode Studio</span></aside>
+
+        <!-- ── Columna derecha: tarjeta de perfil ── -->
+        <div class="hero-visual">
+          <div class="profile-card">
+
+            <!-- Foto portrait con badge de disponibilidad -->
+            <div class="profile-photo-area">
+              <img src="./foto-perfil/esteban%20foto%20cv.jpeg" alt="José Esteban Ramírez Armenta">
+              <div class="profile-availability">
+                <span class="avail-dot"></span>Disponible
+              </div>
+            </div>
+
+            <!-- Footer: nombre + logo SafeCode -->
+            <div class="profile-card-info">
+              <div>
+                <div class="profile-card-name">José Esteban Ramírez</div>
+                <div class="profile-card-role">Desarrollador · Fundador</div>
+              </div>
+              <img src="./safecode-studio/safacode.png" alt="SafeCode Studio" class="safecode-logo">
+            </div>
+
+          </div>
+        </div>
       </section>
+
+      <!-- ── TICKER ── -->
       <div class="tech-ticker" aria-label="Tecnologías y áreas de trabajo">
         <div class="ticker-track" aria-hidden="true">
-          <div class="ticker-group"><span>React</span><span>JavaScript</span><span>Node.js</span><span>APIs REST</span><span>Android Studio</span><span>Redes</span></div>
-          <div class="ticker-group"><span>React</span><span>JavaScript</span><span>Node.js</span><span>APIs REST</span><span>Android Studio</span><span>Redes</span></div>
+          <div class="ticker-group"><span>React</span><span>JavaScript</span><span>Node.js</span><span>APIs REST</span><span>Android Studio</span><span>Redes</span><span>Inteligencia Artificial</span></div>
+          <div class="ticker-group"><span>React</span><span>JavaScript</span><span>Node.js</span><span>APIs REST</span><span>Android Studio</span><span>Redes</span><span>Inteligencia Artificial</span></div>
         </div>
       </div>
+
+      <!-- ── PROYECTOS ── -->
       <section id="proyectos">
-        <div class="section-head"><div><div class="eyebrow">Trabajo seleccionado</div><h2>Proyectos</h2></div><p>Una selección de proyectos propios y propuestas desarrolladas en el área de tecnología.</p></div>
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Trabajo seleccionado</div>
+            <h2>Proyectos</h2>
+          </div>
+        </div>
         <div class="projects">
+          <!-- ═══ VINCA.FIT ═══ -->
           <article class="project" id="vinca-fit">
-            <div class="project-media"><img src="./vinca.fit/vinca.fit.jpeg" alt="Logo de Vinca.fit"></div>
-            <div class="project-top"><span class="project-index">01 / PROYECTO PROPIO</span><span class="project-kind">Gimnasios</span></div>
-            <h3>Vinca.fit</h3><p class="subtitle">Sistema para gimnasios</p>
-            <p>Proyecto propio enfocado en simplificar la gestión y comunicación de los gimnasios.</p>
-            <a class="button button-primary project-visit" href="https://vinca.fit" target="_blank" rel="noopener noreferrer">Visitar Vinca.fit</a>
+            <div class="project-gallery">
+              <div class="gallery-stage">
+                <div class="gallery-stack" role="group" aria-label="Galería Vinca.fit">
+
+                  <div class="gallery-frame is-active">
+                    <img src="./vinca.fit/vinca.fit.jpeg" alt="Logo de Vinca.fit" loading="lazy">
+                  </div>
+                  <div class="gallery-frame">
+                    <img src="./vinca.fit/panelprincipal.png" alt="Panel principal de Vinca.fit" loading="lazy">
+                  </div>
+                </div>
+              </div>
+              <div class="gallery-dots" role="tablist" aria-label="Imágenes del proyecto"></div>
+            </div>
+            <div class="project-body">
+              <div class="project-top"><span class="project-kind">SafeCode Studio</span></div>
+              <h3>Vinca.fit</h3>
+              <p class="subtitle">Sistema para gimnasios</p>
+              <p>Proyecto propio enfocado en simplificar la gestión y comunicación de los gimnasios.</p>
+              <a class="project-link" href="https://vinca.fit" target="_blank" rel="noopener noreferrer">Visitar Vinca.fit →</a>
+              <div class="project-tech" aria-hidden="true">
+                <div class="project-tech-track">
+                  <span>React</span><span>Node.js</span><span>MySQL</span><span>APIs REST</span><span>JavaScript</span><span>Android</span>
+                  <span>React</span><span>Node.js</span><span>MySQL</span><span>APIs REST</span><span>JavaScript</span><span>Android</span>
+                </div>
+              </div>
+            </div>
           </article>
+
+          <!-- ═══ VIGILIA ═══ -->
           <article class="project" id="vigilia">
-            <div class="project-media"><img src="./vigilia/vigilia.png" alt="Logo de Vigilia"></div>
-            <div class="project-top"><span class="project-index">02 / PROPUESTA</span><span class="project-kind">SafeCode Studio</span></div>
-            <h3>Vigilia</h3><p class="subtitle">Detección de posible somnolencia</p>
-            <p>Propuesta de monitoreo preventivo para ayudar a identificar posibles señales de somnolencia.</p>
+            <div class="project-gallery">
+              <div class="gallery-stage">
+                <div class="gallery-stack" role="group" aria-label="Galería Vigilia">
+
+                  <div class="gallery-frame is-active">
+                    <img src="./vigilia/vigilia.png" alt="Logo de Vigilia" loading="lazy">
+                  </div>
+                  <div class="gallery-frame">
+                    <img src="./vigilia/vigilia1.jpeg" alt="Vigilia pantalla 1" loading="lazy">
+                  </div>
+                  <div class="gallery-frame">
+                    <img src="./vigilia/robos2.jpeg" alt="Vigilia pantalla 2" loading="lazy">
+                  </div>
+                </div>
+              </div>
+              <div class="gallery-dots" role="tablist" aria-label="Imágenes del proyecto"></div>
+            </div>
+            <div class="project-body">
+              <div class="project-top"><span class="project-kind">SafeCode Studio</span></div>
+              <h3>Vigilia</h3>
+              <p class="subtitle">Detección de posible somnolencia</p>
+              <p>Sistema de monitoreo preventivo para identificar señales de somnolencia en tiempo real.</p>
+              <div class="project-tech" aria-hidden="true">
+                <div class="project-tech-track">
+                  <span>Python</span><span>OpenCV</span><span>IA</span><span>Machine Learning</span><span>IoT</span><span>Visión Artificial</span>
+                  <span>Python</span><span>OpenCV</span><span>IA</span><span>Machine Learning</span><span>IoT</span><span>Visión Artificial</span>
+                </div>
+              </div>
+            </div>
           </article>
+
+          <!-- ═══ TUKURU ═══ -->
           <article class="project" id="tukuru">
-            <div class="project-media"><img src="./tukuru/tukuru.png" alt="Logo de Tukuru"></div>
-            <div class="project-top"><span class="project-index">03 / PROPUESTA</span><span class="project-kind">SafeCode Studio</span></div>
-            <h3>Tukuru</h3><p class="subtitle">Prevención de robo hormiga en comercio</p>
-            <p>Propuesta tecnológica para apoyar la prevención de pérdidas y facilitar la revisión de posibles incidentes en comercios.</p>
+            <div class="project-gallery">
+              <div class="gallery-stage">
+                <div class="gallery-stack" role="group" aria-label="Galería Tukuru">
+
+                  <div class="gallery-frame is-active">
+                    <img src="./tukuru/tukuru.png" alt="Logo de Tukuru" loading="lazy">
+                  </div>
+                  <div class="gallery-frame">
+                    <img src="./tukuru/robos.jpeg" alt="Tukuru pantalla 1" loading="lazy">
+                  </div>
+                  <div class="gallery-frame">
+                    <img src="./tukuru/tienda%20robo.jpeg" alt="Tukuru pantalla 2" loading="lazy">
+                  </div>
+                </div>
+              </div>
+              <div class="gallery-dots" role="tablist" aria-label="Imágenes del proyecto"></div>
+            </div>
+            <div class="project-body">
+              <div class="project-top"><span class="project-kind">SafeCode Studio</span></div>
+              <h3>Tukuru</h3>
+              <p class="subtitle">Prevención de robo hormiga en comercio</p>
+              <p>Sistema tecnológico para la prevención de pérdidas y revisión de incidentes en puntos de venta.</p>
+              <div class="project-tech" aria-hidden="true">
+                <div class="project-tech-track">
+                  <span>Python</span><span>OpenCV</span><span>FFmpeg</span><span>YOLOv8</span><span>ByteTrack</span><span>MediaPipe</span><span>Gemini Vision</span><span>SQLite</span><span>Google Sheets</span><span>Docker</span>
+                  <span>Python</span><span>OpenCV</span><span>FFmpeg</span><span>YOLOv8</span><span>ByteTrack</span><span>MediaPipe</span><span>Gemini Vision</span><span>SQLite</span><span>Google Sheets</span><span>Docker</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- ═══ CONTROL.FIT ═══ -->
+          <article class="project" id="control-fit">
+            <div class="project-gallery">
+              <div class="gallery-stage">
+                <div class="gallery-stack" role="group" aria-label="Galería Control.fit">
+
+                  <div class="gallery-frame is-active">
+                    <img src="./control.fit/fit%20control.jpeg" alt="Logo de Fit Control" loading="lazy">
+                  </div>
+                </div>
+              </div>
+              <div class="gallery-dots" role="tablist" aria-label="Imágenes del proyecto"></div>
+            </div>
+            <div class="project-body">
+              <div class="project-top"><span class="project-kind">SafeCode Studio</span></div>
+              <h3>Fit Control</h3>
+              <p class="subtitle">Sistema de gestión para Gorilla Fitness</p>
+              <p>Sistema desarrollado para el gimnasio Gorilla Fitness, facilitando el control de membresías, asistencia y operación diaria del centro.</p>
+              <div class="project-tech" aria-hidden="true">
+                <div class="project-tech-track">
+                  <span>React</span><span>Node.js</span><span>MySQL</span><span>JavaScript</span><span>APIs REST</span><span>Dashboard</span>
+                  <span>React</span><span>Node.js</span><span>MySQL</span><span>JavaScript</span><span>APIs REST</span><span>Dashboard</span>
+                </div>
+              </div>
+            </div>
           </article>
         </div>
       </section>
+
+      <!-- ── PERFIL ── -->
       <section id="perfil">
         <div class="about-grid">
-          <div><div class="eyebrow">Perfil profesional</div><h2>Desarrollo e integración de soluciones digitales.</h2><div class="info-list"><div class="info-item"><strong>Startup propia</strong><span>SafeCode Studio</span></div><div class="info-item"><strong>Formación</strong><span>Ingeniería en Tecnologías de la Información y Comunicaciones · etapa final; residencias profesionales próximas.</span></div><div class="info-item"><strong>Formación técnica</strong><span>Egresado del CECyTEM 04 Puruándiro.</span></div><div class="info-item"><strong>Idiomas</strong><span>Español nativo · Inglés intermedio.</span></div></div></div>
-          <div class="about-copy"><p>Desarrollo aplicaciones web y móviles e integro interfaces, servicios y autenticación. Mi experiencia técnica incluye desarrollo, APIs REST, diseño de interfaces responsivas, Android, redes y soporte.</p>
+          <div>
+            <div class="eyebrow">Perfil profesional</div>
+            <h2>Desarrollo e integración de soluciones digitales.</h2>
+            <div class="info-list">
+              <div class="info-item"><strong>Startup propia</strong><span>SafeCode Studio</span></div>
+              <div class="info-item"><strong>Formación</strong><span>Instituto Tecnológico Superior de Puruándiro · Ingeniería en Tecnologías de la Información y Comunicaciones.</span></div>
+              <div class="info-item"><strong>Formación técnica</strong><span>Egresado del CECyTEM 04 Puruándiro.</span></div>
+              <div class="info-item"><strong>Idiomas</strong><span>Español nativo · Inglés intermedio.</span></div>
+            </div>
+          </div>
+          <div class="about-copy">
+            <p>Desarrollo aplicaciones web y móviles e integro interfaces, servicios y autenticación. Mi experiencia técnica incluye desarrollo, APIs REST, diseño de interfaces responsivas, Android, redes y soporte.</p>
             <div class="skill-groups">
               <div class="skill-group"><h3>Desarrollo web</h3><div class="skill-tags"><span>React</span><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Node.js</span></div></div>
               <div class="skill-group"><h3>Integración</h3><div class="skill-tags"><span>APIs REST</span><span>Autenticación</span><span>Interfaces responsivas</span></div></div>
               <div class="skill-group"><h3>Aplicaciones</h3><div class="skill-tags"><span>Android Studio</span></div></div>
+              <div class="skill-group"><h3>Inteligencia Artificial</h3><div class="skill-tags"><span>Integración de IA</span><span>Automatización</span></div></div>
               <div class="skill-group"><h3>Infraestructura y soporte</h3><div class="skill-tags"><span>Redes</span><span>Soporte técnico</span></div></div>
             </div>
             <p style="margin-top:20px"><a class="project-link" href="https://canva.link/d6ydyawt7edxqzt" target="_blank" rel="noopener noreferrer">Consultar CV completo</a></p>
           </div>
         </div>
       </section>
+
+      <!-- ── CONTACTO ── -->
       <section class="contact" id="contacto">
-        <div class="wrap contact-inner"><div><div class="eyebrow">Contacto</div><h2>Hablemos de tu próximo proyecto.</h2><p>Escríbeme para conversar sobre desarrollo de aplicaciones, integración de sistemas o soporte técnico.</p></div><a class="button" href="mailto:joseestebanra@gmail.com">joseestebanra@gmail.com</a></div>
+        <div class="wrap contact-inner">
+          <div>
+            <div class="eyebrow">Contacto</div>
+            <h2>Hablemos de tu próximo proyecto.</h2>
+            <p>Escríbeme para conversar sobre desarrollo de aplicaciones, integración de sistemas o soporte técnico.</p>
+          </div>
+          <a class="button" href="mailto:joseestebanra@gmail.com">joseestebanra@gmail.com</a>
+        </div>
       </section>
+
     </main>
-    <footer class="footer"><span>José Esteban Ramírez Armenta · Portafolio digital</span><a href="#inicio">Volver al inicio</a></footer>
+
+    <footer class="footer">
+      <span>José Esteban Ramírez Armenta · Portafolio digital</span>
+      <a href="#inicio">Volver al inicio</a>
+    </footer>
   </div>
+
   <script>
+    /* ── Hacker streams detrás del nombre ── */
+    (function(){
+      var intro = document.getElementById('intro');
+      if (!intro) return;
+      var nameEl = intro.querySelector('.intro-name');
+      if (!nameEl) return;
+
+      var chars = '0123456789ABCDEF01 ></{};[]=!# 01';
+      /* ~23px por fila (0.8rem*1.82); llenamos toda la pantalla */
+      var rows  = Math.ceil(window.innerHeight / 23) + 2;
+      var wrap  = document.createElement('div');
+      wrap.className = 'intro-streams';
+
+      for (var i = 0; i < rows; i++) {
+        var row = document.createElement('div');
+        row.className = 'intro-stream';
+        row.dataset.d = i % 2 === 0 ? 'ltr' : 'rtl';
+        row.style.setProperty('--spd', (1.4 + (i % 5) * 0.22).toFixed(2) + 's');
+        /* opacidad más alta y variada */
+        row.style.opacity = (0.18 + (i % 6) * 0.05).toFixed(2);
+        var txt = '';
+        for (var j = 0; j < 150; j++) txt += chars[Math.floor(Math.random() * chars.length)];
+        row.textContent = txt + txt;
+        wrap.appendChild(row);
+      }
+      intro.insertBefore(wrap, nameEl);
+    })();
+
+    /* ── Siempre arrancar desde el tope ── */
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
+
+    /* ── Intro pantalla completa ── */
+    (function(){
+      var intro = document.getElementById('intro');
+      if (!intro) return;
+      document.body.style.overflow = 'hidden';
+      window.scrollTo(0, 0);
+      setTimeout(function(){
+        intro.classList.add('intro-exit');
+        intro.addEventListener('animationend', function(){
+          intro.style.display = 'none';
+          document.body.style.overflow = '';
+        }, { once: true });
+      }, 3600);
+    })();
+
+    /* ── Scroll reveal para secciones ── */
     if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
       const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
         if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}
       }),{threshold:.12});
-      document.querySelectorAll('.project,.skill-group,.info-item,.contact-inner').forEach(element=>{
-        element.classList.add('reveal-on-scroll');observer.observe(element);
+      document.querySelectorAll('.project,.skill-group,.info-item,.contact-inner').forEach(el=>{
+        el.classList.add('reveal-on-scroll');observer.observe(el);
       });
     }
+
+    /* ── Project gallery 3D flip ── */
+    (function(){
+      document.querySelectorAll('.project-gallery').forEach(function(gallery){
+        var stack   = gallery.querySelector('.gallery-stack');
+        var dotsEl  = gallery.querySelector('.gallery-dots');
+        var frames  = Array.from(stack.querySelectorAll('.gallery-frame'));
+        var current = 0;
+
+        if(frames.length < 2){
+          /* Solo una imagen: no hay nada que girar */
+          dotsEl.style.display = 'none';
+          return;
+        }
+
+        stack.classList.add('is-flippable');
+
+        /* Construye los dots */
+        frames.forEach(function(_, i){
+          var btn = document.createElement('button');
+          btn.className = 'gallery-dot' + (i === 0 ? ' is-active' : '');
+          btn.setAttribute('role','tab');
+          btn.setAttribute('aria-label','Imagen ' + (i + 1));
+          btn.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+          btn.addEventListener('click', function(){ goTo(i); });
+          dotsEl.appendChild(btn);
+        });
+
+        var dots = Array.from(dotsEl.querySelectorAll('.gallery-dot'));
+
+        function goTo(next){
+          if(next === current) return;
+          var prev = current;
+          current  = next;
+
+          /* Salida */
+          frames[prev].classList.remove('is-active');
+          frames[prev].classList.add('is-exiting');
+          frames[prev].addEventListener('transitionend', function cleanup(){
+            frames[prev].classList.remove('is-exiting');
+            frames[prev].removeEventListener('transitionend', cleanup);
+          });
+
+          /* Entrada */
+          frames[current].classList.add('is-active');
+
+          /* Dots */
+          dots.forEach(function(d, i){
+            d.classList.toggle('is-active', i === current);
+            d.setAttribute('aria-selected', i === current ? 'true' : 'false');
+          });
+        }
+
+        /* Slideshow automático cada 2.5s, pausa al hacer hover */
+        var timer = setInterval(function(){
+          goTo((current + 1) % frames.length);
+        }, 2500);
+        stack.addEventListener('mouseenter', function(){ clearInterval(timer); });
+        stack.addEventListener('mouseleave', function(){
+          timer = setInterval(function(){
+            goTo((current + 1) % frames.length);
+          }, 2500);
+        });
+      });
+    })();
   </script>
 </body>
 </html>
